@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEBS Self declaration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+        }
+        
+        .employee-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .info-item {
+            margin-bottom: 8px;
+        }
+        
+        .info-item label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .status-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .progress-circle {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        
+        .circle-bg {
+            fill: none;
+            stroke: #eee;
+            stroke-width: 10;
+        }
+        
+        .circle-progress {
+            fill: none;
+            stroke: var(--success);
+            stroke-width: 10;
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--success);
+        }
+        
+        .dept-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .dept-item {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--light);
+        }
+        
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .badge-cleared {
+            background: var(--success);
+            color: white;
+        }
+        
+        .badge-na {
+            background: var(--gray);
+            color: white;
+        }
+        
+        .declaration-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .declaration-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .badge-completed {
+            background: var(--success);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #f9f9f9;
+        }
+        
+        .notes {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid var(--success);
+        }
+        
+        .action-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-clipboard-check"></i>
+                <h1>KEBS Self declaration</h1>
+            </div>
+            
+            <div class="employee-info">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>ID</label>
+                        <div>EMP2874</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Employee Name</label>
+                        <div>John Mwangi Kamau</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="dashboard">
+            <div class="status-card">
+                <h2>Clearance Progress</h2>
+                <div class="progress-circle">
+                    <svg width="150" height="150" viewBox="0 0 150 150">
+                        <circle class="circle-bg" cx="75" cy="75" r="65"></circle>
+                        <circle class="circle-progress" cx="75" cy="75" r="65" stroke-dasharray="408.4" stroke-dashoffset="0"></circle>
+                    </svg>
+                    <div class="progress-text">100%</div>
+                </div>
+                <p><strong>8 of 8 departments cleared</strong></p>
+                
+                <ul class="dept-list">
+                    <li class="dept-item">
+                        <span>Employee's Department</span>
+                        <span class="status-badge badge-cleared">Cleared</span>
+                    </li>
+                    <li class="dept-item">
+                        <span>Library</span>
+                        <span class="status-badge badge-cleared">Cleared</span>
+                    </li>
+                    <li class="dept-item">
+                        <span>Legal Department</span>
+                        <span class="status-badge badge-cleared">Cleared</span>
+                    </li>
+                    <li class="dept-item">
+                        <span>ICT Department</span>
+                        <span class="status-badge badge-cleared">Cleared</span>
+                    </li>
+                    <li class="dept-item">
+                        <span>Finance Department</span>
+                        <span class="status-badge badge-cleared">Cleared</span>
+                    </li>
+                    <li class="dept-item">
+                        <span>Human Resources</span>
+                        <span class="status-badge badge-cleared">Cleared</span>
+                    </li>
+                    <li class="dept-item">
+                        <span>Administration</span>
+                        <span class="status-badge badge-cleared">Cleared</span>
+                    </li>
+                    <li class="dept-item">
+                        <span>Security</span>
+                        <span class="status-badge badge-cleared">Cleared</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="declaration-card">
+                <div class="declaration-header">
+                    <h2>Employee Self-Declaration</h2>
+                    <span class="badge-completed">Completed</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="employee-name">Employee Name</label>
+                    <input type="text" class="form-control" id="employee-name" value="John Mwangi Kamau" disabled>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hr-number">HR Number</label>
+                    <input type="text" class="form-control" id="hr-number" value="HR-2874" disabled>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clearance-date">Clearance Date</label>
+                    <input type="text" class="form-control" id="clearance-date" value="25-Aug-2025" disabled>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clearance-status">Clearance Status</label>
+                    <input type="text" class="form-control" id="clearance-status" value="All Departments Cleared" disabled>
+                </div>
+                
+                <div class="form-group">
+                    <label for="special-notes">Special Circumstances</label>
+                    <input type="text" class="form-control" id="special-notes" value="Not Applicable - Employee Departed" disabled>
+                </div>
+                
+                <div class="notes">
+                    <p><strong>Note:</strong> This clearance process has been completed for all departments. No outstanding items or payments remain. The employee has departed the organization with all exit formalities completed.</p>
+                </div>
+                
+                <div class="action-bar">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-print"></i> SUBMIT AND REQUEST Clearance Certificate
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>KEBS Clearance System • © 2025 Kenya Bureau of Standards • All rights reserved</p>
+        </div>
+    </div>
+
+    <script>
+        // Function to update the date
+        function updateDate() {
+            const now = new Date();
+            const options = { day: '2-digit', month: 'short', year: 'numeric' };
+            document.getElementById('clearance-date').value = now.toLocaleDateString('en-US', options);
+        }
+        
+        // Update date on load
+        updateDate();
+    </script>
+</body>
+</html> 
